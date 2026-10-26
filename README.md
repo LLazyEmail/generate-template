@@ -110,7 +110,7 @@ npx changeset
 
 Vitest builds the package once before running the tests (and before each watch-mode rerun), so parallel tests always use a stable `dist/`. No separate build is needed before `npm test`.
 
-Versions are bumped by Changesets. Add a changeset for user-facing changes. Merging the Version Packages pull request updates `CHANGELOG.md`; publishing still happens when a GitHub Release is published.
+Versions are bumped by Changesets. Add a changeset for user-facing changes (locally with `npx changeset`, or from **Actions → Add changeset**). Merging the Version Packages pull request updates `package.json` and `CHANGELOG.md` and creates the GitHub Release; publishing then happens automatically. Full flow: [docs/changesets.md](docs/changesets.md).
 
 ## Cascade bumps to consumers (not wired yet)
 
