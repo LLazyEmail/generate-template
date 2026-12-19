@@ -2,6 +2,7 @@ import path from 'node:path';
 import { Catalog } from '../catalog';
 import { Writer } from '../persist';
 import { PayloadSource } from './payload';
+import { GenerateTemplateError } from './errors';
 import { renderEntry } from './render';
 import type {
   FileRenderer,
@@ -77,6 +78,15 @@ export class TemplateGenerator {
   }
 
   async render(templateId: string, options: RenderOptions = {}): Promise<string> {
+    // Resolve the catalog entry before loading a payload, so an unknown id is reported as
+    // UNKNOWN_TEMPLATE even when no payload was supplied (previously it surfaced as NO_PAYLOAD).
+    if (!this.find(templateId)) {
+      throw new GenerateTemplateError(
+        'UNKNOWN_TEMPLATE',
+        `Unknown template id: "${templateId}". Available: ${this.ids().join(', ')}`,
+        templateId,
+      );
+    }
     const payload = options.payload ?? (await this.loadPayload(templateId, options.dataPath));
     return renderEntry({
       templateId,
