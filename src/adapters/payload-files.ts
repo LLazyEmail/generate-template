@@ -24,7 +24,12 @@ export async function loadPayloadFromFiles(options: {
   for (const slug of slugs) {
     const candidate = path.join(dataDir, `${slug}.data.js`);
     if (pathExists(candidate)) {
-      return loadData(candidate);
+      try {
+        return await loadData(candidate);
+      } catch (error) {
+        // Same contract as an explicit dataPath: file failures are NO_PAYLOAD.
+        throw new GenerateTemplateError('NO_PAYLOAD', errorMessage(error), templateId);
+      }
     }
   }
 

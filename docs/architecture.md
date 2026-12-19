@@ -74,7 +74,7 @@ Importing a `.ts` config requires Node >= 22.18 (native type stripping); older r
 | ---------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `INVALID_CONFIG`       | `src/catalog/resolve.ts`                                                            | `catalog` is not an array                                                                   |
 | `UNKNOWN_TEMPLATE`     | `src/engine/render.ts`                                                              | id not found in catalog                                                                     |
-| `NO_PAYLOAD`           | `src/engine/payload.ts`, `src/adapters/payload-files.ts`                            | no payload source, or `dataPath` file unreadable                                            |
+| `NO_PAYLOAD`           | `src/engine/payload.ts`, `src/adapters/payload-files.ts`                            | no payload source, or `dataPath` / probed `.data.js` file unreadable or fails to import     |
 | `RENDER_FAILED`        | `src/engine/render.ts`, `src/engine/in-process.ts`, `src/adapters/file-renderer.ts` | no renderer; file template without adapter; non-string renderer result; spawn failure       |
 | `WRITE_FAILED`         | `src/persist/writer.ts`                                                             | any `markup-generator`/fs failure; `MarkupGeneratorError` code is prefixed into the message |
 | `CONFIG_NOT_FOUND`     | `src/config/load.ts`                                                                | explicit `--config=` path does not exist                                                    |
