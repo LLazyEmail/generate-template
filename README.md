@@ -60,6 +60,8 @@ const result = await generate.run({ templateId: 'welcome', payload: { name: 'Ale
 `run(request)` is the contract a future HTTP handler wraps. Failures are `GenerateTemplateError` with `code`:  
 `UNKNOWN_TEMPLATE` | `NO_PAYLOAD` | `RENDER_FAILED` | `WRITE_FAILED` | `INVALID_CONFIG` | `CONFIG_NOT_FOUND` | `CONFIG_IMPORT_FAILED` | `CONFIG_INVALID`.
 
+`render`, `write`, and `run` check the catalog before loading a payload, so an id that is not in the catalog fails with `UNKNOWN_TEMPLATE` even when no payload was supplied. `NO_PAYLOAD` is only reported for ids that exist in the catalog.
+
 `render` / `loadPayload` are async. File catalog entries need `allowFileTemplates: true` (prefer injected `render`).
 
 Date revival is off unless `reviveDates: true`.
