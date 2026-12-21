@@ -1,5 +1,12 @@
 # @llazyemail/generate-template
 
+## 1.9.2
+
+### Patch Changes
+
+- 4608549: Wrap failures while loading a probed `{templateId}.data.js` / `{slug}.data.js` payload file as `GenerateTemplateError` with code `NO_PAYLOAD`, matching the behavior of an explicit `dataPath`.
+- 1f5c977: Report `UNKNOWN_TEMPLATE` (instead of `NO_PAYLOAD`) when `render`, `write`, or `run` is called with a template id that is not in the catalog and no explicit payload is supplied.
+
 ## 1.9.1
 
 ### Patch Changes
