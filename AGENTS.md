@@ -33,6 +33,7 @@ This package is the generation layer used by LLazyEmail template repositories.
 
 - Vitest does not typecheck; `npm run typecheck` covers `src/` only. `tests/` and `sandbox/` are never typechecked — keep them simple.
 - `npm test` includes `tests/publish-files.test.ts`, which builds and `npm pack --dry-run`s — slower than the unit tests.
+- Vitest builds the package once in `tests/global-setup.ts` before starting any test files, and again before watch-mode reruns. Do not rebuild or delete `dist/` inside individual tests: other tests execute the built files in parallel.
 - CI (`.github/workflows/ci.yml`) owns typecheck, lint, build, coverage. Run `npm run lint` locally only if you touched `eslint.config.js`.
 - `npm run sandbox` builds first, renders the three fixtures through `dist/` into `sandbox/generated/`; open `index.html` there.
 - If a failure is environmental (missing deps, registry auth), state it once and move on. Do not spend runs proving it is pre-existing.
@@ -109,4 +110,3 @@ This package is the generation layer used by LLazyEmail template repositories.
 - Keep TypeScript `strict` on. Prefer raising coverage over lowering thresholds in `vitest.config.ts`.
 - Release: Changesets (`.github/workflows/changesets.yml` / `npm-publish.yml`) to GitHub Packages.
 - Docs: extend or annotate; do not delete existing docs content. Longer flows live under `docs/`.
-
