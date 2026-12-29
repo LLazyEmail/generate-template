@@ -6,7 +6,6 @@ import { describe, expect, it } from 'vitest';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function packPaths(): string[] {
-  execFileSync('npm', ['run', 'build'], { cwd: root, stdio: 'inherit' });
   const raw = execFileSync('npm', ['pack', '--dry-run', '--json'], {
     cwd: root,
     encoding: 'utf8',
@@ -28,7 +27,12 @@ describe('publish surface', () => {
       `expected dist/ in the tarball:\n${listed}`,
     ).toBe(true);
     expect(paths, listed).toEqual(
-      expect.arrayContaining(['dist/cli.js', 'dist/assert-cli.js', 'dist/index.js', 'dist/index.cjs']),
+      expect.arrayContaining([
+        'dist/cli.js',
+        'dist/assert-cli.js',
+        'dist/index.js',
+        'dist/index.cjs',
+      ]),
     );
     expect(
       paths.some((file) => file.startsWith('sandbox/')),
